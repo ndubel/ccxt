@@ -4366,10 +4366,10 @@ export default class bitget extends Exchange {
             const currencyCode = this.safeCurrencyCode (feeCoin);
             const feeCostString = this.safeString2 (feeStructure, 'totalFee', 'fee');
             const deductionString = this.safeString (feeStructure, 'deduction');
-            const deduction = (deductionString === 'yes');
+            const rebate = !(deductionString === 'yes');
             fee = {
                 'currency': currencyCode,
-                'cost': deduction ? feeCostString : Precise.stringNeg (feeCostString),
+                'cost': rebate ? feeCostString : Precise.stringNeg (feeCostString),
             };
         }
         return this.safeTrade ({
